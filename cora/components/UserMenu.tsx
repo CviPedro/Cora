@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 function displayName(user: User) {
   const meta = user.user_metadata as { name?: string; full_name?: string } | undefined;
@@ -15,6 +16,7 @@ export default function UserMenu({ user }: { user: User }) {
   const ref = useRef<HTMLDivElement>(null);
   const name = displayName(user);
   const initial = name.charAt(0).toUpperCase() || "?";
+  const router = useRouter();
 
   useEffect(() => {
     if (!open) return;
@@ -35,6 +37,7 @@ export default function UserMenu({ user }: { user: User }) {
   async function logout() {
     setOpen(false);
     await createClient().auth.signOut();
+    router.refresh();
   }
 
   return (

@@ -6,9 +6,11 @@ import { X } from "lucide-react";
 import { subscribeAuthOpen, type AuthMode } from "@/lib/ui";
 import { signUpAction } from "@/lib/auth-actions";
 import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 export default function AuthModal() {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
   const [mode, setMode] = useState<AuthMode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -72,6 +74,7 @@ export default function AuthModal() {
         } else {
             setPassword("");
             setOpen(false);
+            router.refresh();
         }
     } catch {
         setError("Erro de conexão. Tente novamente.");

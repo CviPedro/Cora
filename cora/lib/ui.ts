@@ -11,3 +11,26 @@ export function subscribeAuthOpen(callback: (mode: AuthMode) => void) {
   window.addEventListener(AUTH_EVENT, handler);
   return () => window.removeEventListener(AUTH_EVENT, handler);
 }
+
+const NEW_COLLECTION_EVENT = "cora-new-collection";
+
+export function openNewCollection() {
+  window.dispatchEvent(new Event(NEW_COLLECTION_EVENT));
+}
+
+export function subscribeNewCollection(callback: () => void) {
+  window.addEventListener(NEW_COLLECTION_EVENT, callback);
+  return () => window.removeEventListener(NEW_COLLECTION_EVENT, callback);
+}
+
+const SAVE_TO_EVENT = "cora-save-to";
+
+export function openSaveTo(productId: number) {
+  window.dispatchEvent(new CustomEvent<number>(SAVE_TO_EVENT, { detail: productId }));
+}
+
+export function subscribeSaveTo(callback: (productId: number) => void) {
+  const handler = (e: Event) => callback((e as CustomEvent<number>).detail);
+  window.addEventListener(SAVE_TO_EVENT, handler);
+  return () => window.removeEventListener(SAVE_TO_EVENT, handler);
+}

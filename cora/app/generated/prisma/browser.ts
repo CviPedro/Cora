@@ -67,3 +67,13 @@ export type ProductTag = Prisma.ProductTagModel
  * 
  */
 export type Customer = Prisma.CustomerModel
+/**
+ * Model Collection
+ * 
+ */
+export type Collection = Prisma.CollectionModel
+/**
+ * Model CollectionItem
+ * 
+ */
+export type CollectionItem = Prisma.CollectionItemModel

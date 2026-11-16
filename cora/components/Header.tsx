@@ -30,14 +30,13 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-3 md:flex-nowrap md:gap-6">
-        <Link
-          href="/"
-          className={`flex items-center justify-center rounded border border-dashed border-linho/60 text-xs ${
-            scrolled ? "h-8 w-20" : "h-10 w-28"
-          }`}
-        >
-          LOGO
-        </Link>
+        <Link href="/" aria-label="Cora, ir para o início" className="flex shrink-0 items-center">
+        <img
+            src="/imgs/cora_simbolo.svg"
+            alt="Cora"
+            className={`w-auto transition-[height] ${scrolled ? "h-8" : "h-10"}`}
+          />
+      </Link>
 
         <form
           action="/loja"

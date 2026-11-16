@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local"
 import "./globals.css";
 import Header from "@/components/Header";
 import TagBar from "@/components/TagBar";
@@ -7,15 +7,16 @@ import { Suspense } from "react";
 import BottomNav from "@/components/BottomNav"; 
 import CartDrawer from "@/components/CardDrawer";
 import AuthModal from "@/components/AuthModel";
+import FavoritesProvider from "@/components/FavoritesProvider";
+import SaveToModal from "@/components/SaveToModal";
+import { Variable, Weight } from "lucide-react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const satoshi = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
+  variable: "--font-satoshi",
+  weight: "300 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,16 +26,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-full flex flex-col">
-        <Header />
-        <TagBar />
-        <div className="pb-20 md:pb-0">{children}</div>
+    <html lang="pt-BR" className={satoshi.variable}>
+      <body className="min-h-full flex flex-col font-sans">
+        <FavoritesProvider>
+          <Header />
+          <TagBar />
+          <div className="pb-20 md:pb-0">{children}</div>
         <Suspense fallback={null}>
           <BottomNav />
         </Suspense>
         <CartDrawer />
         <AuthModal />
+        <SaveToModal />
+        </FavoritesProvider>
       </body>
     </html>
   );

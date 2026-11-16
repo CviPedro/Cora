@@ -39,6 +39,7 @@ model Product {
   stock       StockMovement[]
   orderItems  OrderItem[]
   tags        ProductTag[]
+  collectionItem CollectionItem[]
 }
 
 model ProductMedia {
@@ -110,4 +111,29 @@ model Customer {
   email     String   @unique
   name      String
   createdAt DateTime @default(now())
+  collection Collection[]
+}
+
+model Collection {
+  id        Int              @id @default(autoincrement())
+  userId    String           @db.Uuid
+  customer  Customer         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  color     String
+  isDefault Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  items     CollectionItem[]
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model CollectionItem {
+  collectionId Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  productId    Int
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  addedAt      DateTime   @default(now())
+
+  @@id([collectionId, productId])
 }
