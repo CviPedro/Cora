@@ -34,3 +34,14 @@ export function subscribeSaveTo(callback: (productId: number) => void) {
   window.addEventListener(SAVE_TO_EVENT, handler);
   return () => window.removeEventListener(SAVE_TO_EVENT, handler);
 }
+
+const MENU_EVENT = "cora-menu-open";
+
+export function openMenu() {
+  window.dispatchEvent(new Event(MENU_EVENT));
+}
+
+export function subscribeMenuOpen(callback: () => void) {
+  window.addEventListener(MENU_EVENT, callback);
+  return () => window.removeEventListener(MENU_EVENT, callback);
+}

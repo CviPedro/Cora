@@ -3,13 +3,11 @@ import Link from "next/link";
 const tiles = [
   {
     key: "main",
-    title: "Destaque principal",
-    subtitle: "Espaço reservado para arte",
     href: "/catalogo/mais-vendidos",
     bg: "bg-vinho",
     fg: "text-linho",
     shape: "aspect-[3/4] md:col-span-2 md:row-span-2 md:aspect-auto",
-    image: undefined as string | undefined,
+    image: "/imgs/destaque-natal.jpeg"
   },
   {
     key: "top",
@@ -50,7 +48,7 @@ export default function Highlights() {
             {/* camada que dá zoom: cor de fundo + imagem */}
             <div
               aria-hidden
-              className={`absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${t.bg}`}
+              className={`absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${t.bg}`}
             >
               {t.image && <img src={t.image} alt="" className="h-full w-full object-cover" />}
             </div>

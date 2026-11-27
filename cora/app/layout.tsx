@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import localFont from "next/font/local"
 import "./globals.css";
 import Header from "@/components/Header";
-import TagBar from "@/components/TagBar";
-import { Suspense } from "react";
-import BottomNav from "@/components/BottomNav"; 
 import CartDrawer from "@/components/CardDrawer";
 import AuthModal from "@/components/AuthModel";
 import FavoritesProvider from "@/components/FavoritesProvider";
 import SaveToModal from "@/components/SaveToModal";
 import { Variable, Weight } from "lucide-react";
+import MenuDrawer from "@/components/MenuDrawer";
 
 
 const satoshi = localFont({
@@ -28,18 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={satoshi.variable}>
       <body className="min-h-full flex flex-col font-sans">
-        <FavoritesProvider>
-          <Header />
-          <TagBar />
-          <div className="pb-20 md:pb-0">{children}</div>
-        <Suspense fallback={null}>
-          <BottomNav />
-        </Suspense>
+      <FavoritesProvider>
+        <Header />
+        <div>{children}</div>
         <CartDrawer />
+        <MenuDrawer />
         <AuthModal />
         <SaveToModal />
-        </FavoritesProvider>
-      </body>
+      </FavoritesProvider>
+    </body>
     </html>
   );
 }

@@ -2,95 +2,120 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Heart, ShoppingCart } from "lucide-react";
+import { Menu, Search, ShoppingCart } from "lucide-react";
 import { openCart } from "@/lib/cart";
-import { openAuth } from "@/lib/ui";
+import { openMenu } from "@/lib/ui";
 import { useCartCount } from "@/lib/useCartCount";
-import { useAuthUser } from "@/lib/useAuthUser";
-import UserMenu from "@/components/UserMenu";
+
+function SearchForm({
+  autoFocus = false,
+  onDone,
+}: {
+  autoFocus?: boolean;
+  onDone?: () => void;
+}) {
+  return (
+    <form action="/loja" method="get" role="search" onSubmit={onDone}>
+      <input
+        type="search"
+        name="q"
+        autoFocus={autoFocus}
+        placeholder="Buscar produtos"
+        onBlur={onDone}
+        onKeyDown={(e) => e.key === "Escape" && onDone?.()}
+        className="w-full rounded-full border border-cacau/20 bg-white/60 px-4 py-2 text-sm text-cacau placeholder:text-cacau/60 focus:outline-none focus:ring-2 focus:ring-acafrao"
+      />
+    </form>
+  );
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const cartCount = useCartCount();
-  const user = useAuthUser();
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled((prev) => (prev ? y > 20 : y > 60));
-    };
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-40 bg-vinho text-linho transition-shadow ${
-        scrolled ? "shadow-md" : ""
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-3 md:flex-nowrap md:gap-6">
-        <Link href="/" aria-label="Cora, ir para o início" className="flex shrink-0 items-center">
-        <img
-            src="/imgs/cora_simbolo.svg"
-            alt="Cora"
-            className={`w-auto transition-[height] ${scrolled ? "h-8" : "h-10"}`}
-          />
-      </Link>
-
-        <form
-          action="/loja"
-          method="get"
-          role="search"
-          className={scrolled ? "flex-1" : "order-last w-full md:order-none md:flex-1"}
-        >
-          <input
-            type="search"
-            name="q"
-            placeholder="Buscar produtos"
-            className="w-full rounded-full bg-linho px-4 py-2 text-sm text-cacau placeholder:text-cacau/60 focus:outline-none focus:ring-2 focus:ring-acafrao"
-          />
-        </form>
-
-        <nav className="ml-auto flex items-center gap-4">
-          {/* carrinho: só no computador (no celular fica no rodapé) */}
-          <button
-            type="button"
-            onClick={openCart}
-            aria-label={`Abrir carrinho${cartCount > 0 ? ` (${cartCount} itens)` : ""}`}
-            className="relative hidden md:block"
-          >
-            <ShoppingCart className="h-6 w-6" />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 min-w-4 rounded-full bg-acafrao px-1 text-center text-[10px] font-bold leading-4 text-cacau">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            )}
-          </button>
-
-          {/* coleções: só para quem está logado */}
-          {user && (
-            <Link href="/colecoes" aria-label="Minhas coleções">
-              <Heart className="h-6 w-6" />
-            </Link>
-          )}
-
-          {/* conta */}
-          {user === undefined ? (
-            <span className="h-9 w-9" aria-hidden />
-          ) : user ? (
-            <UserMenu user={user} />
-          ) : (
+    <>
+      <header
+        className={`sticky top-0 z-40 bg-linho text-cacau transition-shadow ${
+          scrolled ? "border-b border-cacau/10 shadow-sm" : ""
+        }`}
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center p-3">
+          {/* esquerda: menu */}
+          <div className="flex justify-start">
             <button
               type="button"
-              onClick={() => openAuth("login")}
-              className="text-sm font-medium hover:underline"
+              onClick={openMenu}
+              aria-label="Abrir menu"
+              aria-haspopup="dialog"
+              className="-ml-1 p-1"
             >
-              Login
+              <Menu className="h-6 w-6" />
             </button>
-          )}
-        </nav>
+          </div>
+
+          {/* centro: logo com texto */}
+          <Link href="/" aria-label="Cora, ir para o início" className="flex items-center">
+            <img
+              src="/imgs/cora_logo-pretas.svg"
+              alt="Cora"
+              className={`w-auto transition-[height] ${scrolled ? "h-8" : "h-10"}`}
+            />
+          </Link>
+
+          {/* direita: lupa (só depois de rolar) + carrinho */}
+          <div className="flex items-center justify-end gap-4">
+            {scrolled && (
+              <button
+                type="button"
+                onClick={() => setSearchOpen((o) => !o)}
+                aria-label="Buscar produtos"
+                aria-expanded={searchOpen}
+              >
+                <Search className="h-6 w-6" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Abrir carrinho${cartCount > 0 ? ` (${cartCount} itens)` : ""}`}
+              className="relative"
+            >
+              <ShoppingCart className="h-6 w-6" />
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 min-w-4 rounded-full bg-brasa px-1 text-center text-[10px] font-bold leading-4 text-linho">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* busca que desce ao clicar na lupa */}
+        {scrolled && searchOpen && (
+          <div className="absolute inset-x-0 top-full border-b border-cacau/10 bg-linho px-3 py-2 shadow-md">
+            <div className="mx-auto max-w-6xl">
+              <SearchForm autoFocus onDone={() => setSearchOpen(false)} />
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* busca fixa embaixo do header: não é sticky, então some sozinha quando a página rola */}
+      <div className="bg-linho px-3 pb-3">
+        <div className="mx-auto max-w-6xl">
+          <SearchForm />
+        </div>
       </div>
-    </header>
+    </>
   );
 }
