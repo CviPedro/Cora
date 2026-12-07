@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
-import { getBestSellers, toCard, withImage, type CardProduct } from "@/lib/products";
+import { getBestSellers, toCards, withImage, type CardProduct } from "@/lib/products";
 
 function Grid({ title, products }: { title: string; products: CardProduct[] }) {
   return (
@@ -36,7 +36,7 @@ async function Lista({ params }: { params: Promise<{ filtro: string }> }) {
     include: withImage,
     orderBy: { createdAt: "desc" },
   });
-  return <Grid title={tag.name} products={found.map(toCard)} />;
+    return <Grid title={tag.name} products={await toCards(found)} />;
 }
 
 export default function CatalogoPage({ params }: { params: Promise<{ filtro: string }> }) {

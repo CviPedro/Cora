@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { User as AuthUser } from "@supabase/supabase-js";
-import { ChevronRight, Heart, User, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { openAuth, subscribeMenuOpen } from "@/lib/ui";
+import { ChevronRight, Heart, Package, PackagePlus, User, X } from "lucide-react";
+import { openAuth, openNewProduct, subscribeMenuOpen } from "@/lib/ui";
+import { useIsAdmin } from "@/components/AdminProvider";
+
 import { useAuthUser } from "@/lib/useAuthUser";
 import { tags } from "@/lib/tags";
 
@@ -22,6 +24,7 @@ export default function MenuDrawer() {
   const [expanded, setExpanded] = useState<string | null>(null); // lista aberta (celular)
   const user = useAuthUser();
   const router = useRouter();
+  const isAdmin = useIsAdmin();
 
   function close() {
     setOpen(false);
@@ -36,6 +39,9 @@ export default function MenuDrawer() {
 
   // abre quando alguém chama openMenu()
   useEffect(() => subscribeMenuOpen(() => setOpen(true)), []);
+
+  // pergunta ao servidor se quem está logado é admin
+  
 
   // Esc fecha e a página de trás não rola
   useEffect(() => {
@@ -131,6 +137,26 @@ export default function MenuDrawer() {
               <Heart className="h-5 w-5" />
               Coleções
             </button>
+          )}
+
+          {isAdmin && (
+            <>
+              <Link href="/admin/produtos" onClick={close} className={rowClass}>
+                <Package className="h-5 w-5" />
+                Gerenciar produtos
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  close();
+                  openNewProduct();
+                }}
+                className={rowClass}
+              >
+                <PackagePlus className="h-5 w-5" />
+                Criar produto
+              </button>
+            </>
           )}
 
           <hr className="mx-4 mt-2 border-cacau/15" />

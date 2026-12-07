@@ -69,6 +69,7 @@ export type ProductCountAggregateOutputType = {
   active: number
   createdAt: number
   categoryId: number
+  attributes: number
   _all: number
 }
 
@@ -116,6 +117,7 @@ export type ProductCountAggregateInputType = {
   active?: true
   createdAt?: true
   categoryId?: true
+  attributes?: true
   _all?: true
 }
 
@@ -214,6 +216,7 @@ export type ProductGroupByOutputType = {
   active: boolean
   createdAt: Date
   categoryId: number | null
+  attributes: runtime.JsonValue | null
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -248,6 +251,7 @@ export type ProductWhereInput = {
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   categoryId?: Prisma.IntNullableFilter<"Product"> | number | null
+  attributes?: Prisma.JsonNullableFilter<"Product">
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   media?: Prisma.ProductMediaListRelationFilter
   stock?: Prisma.StockMovementListRelationFilter
@@ -265,6 +269,7 @@ export type ProductOrderByWithRelationInput = {
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  attributes?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
   media?: Prisma.ProductMediaOrderByRelationAggregateInput
   stock?: Prisma.StockMovementOrderByRelationAggregateInput
@@ -285,6 +290,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   categoryId?: Prisma.IntNullableFilter<"Product"> | number | null
+  attributes?: Prisma.JsonNullableFilter<"Product">
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.CategoryWhereInput> | null
   media?: Prisma.ProductMediaListRelationFilter
   stock?: Prisma.StockMovementListRelationFilter
@@ -302,6 +308,7 @@ export type ProductOrderByWithAggregationInput = {
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  attributes?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
   _avg?: Prisma.ProductAvgOrderByAggregateInput
   _max?: Prisma.ProductMaxOrderByAggregateInput
@@ -321,6 +328,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   active?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   categoryId?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
+  attributes?: Prisma.JsonNullableWithAggregatesFilter<"Product">
 }
 
 export type ProductCreateInput = {
@@ -330,6 +338,7 @@ export type ProductCreateInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -347,6 +356,7 @@ export type ProductUncheckedCreateInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -361,6 +371,7 @@ export type ProductUpdateInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -378,6 +389,7 @@ export type ProductUncheckedUpdateInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -394,6 +406,7 @@ export type ProductCreateManyInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ProductUpdateManyMutationInput = {
@@ -403,6 +416,7 @@ export type ProductUpdateManyMutationInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ProductUncheckedUpdateManyInput = {
@@ -414,6 +428,7 @@ export type ProductUncheckedUpdateManyInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ProductListRelationFilter = {
@@ -435,6 +450,7 @@ export type ProductCountOrderByAggregateInput = {
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  attributes?: Prisma.SortOrder
 }
 
 export type ProductAvgOrderByAggregateInput = {
@@ -611,6 +627,7 @@ export type ProductCreateWithoutCategoryInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
@@ -626,6 +643,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -671,6 +689,7 @@ export type ProductScalarWhereInput = {
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   categoryId?: Prisma.IntNullableFilter<"Product"> | number | null
+  attributes?: Prisma.JsonNullableFilter<"Product">
 }
 
 export type ProductCreateWithoutMediaInput = {
@@ -680,6 +699,7 @@ export type ProductCreateWithoutMediaInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
@@ -696,6 +716,7 @@ export type ProductUncheckedCreateWithoutMediaInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   tags?: Prisma.ProductTagUncheckedCreateNestedManyWithoutProductInput
@@ -725,6 +746,7 @@ export type ProductUpdateWithoutMediaInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
@@ -741,6 +763,7 @@ export type ProductUncheckedUpdateWithoutMediaInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   tags?: Prisma.ProductTagUncheckedUpdateManyWithoutProductNestedInput
@@ -754,6 +777,7 @@ export type ProductCreateWithoutStockInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
@@ -770,6 +794,7 @@ export type ProductUncheckedCreateWithoutStockInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   tags?: Prisma.ProductTagUncheckedCreateNestedManyWithoutProductInput
@@ -799,6 +824,7 @@ export type ProductUpdateWithoutStockInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
@@ -815,6 +841,7 @@ export type ProductUncheckedUpdateWithoutStockInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   tags?: Prisma.ProductTagUncheckedUpdateManyWithoutProductNestedInput
@@ -828,6 +855,7 @@ export type ProductCreateWithoutOrderItemsInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -844,6 +872,7 @@ export type ProductUncheckedCreateWithoutOrderItemsInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   tags?: Prisma.ProductTagUncheckedCreateNestedManyWithoutProductInput
@@ -873,6 +902,7 @@ export type ProductUpdateWithoutOrderItemsInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -889,6 +919,7 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   tags?: Prisma.ProductTagUncheckedUpdateManyWithoutProductNestedInput
@@ -902,6 +933,7 @@ export type ProductCreateWithoutTagsInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -918,6 +950,7 @@ export type ProductUncheckedCreateWithoutTagsInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -947,6 +980,7 @@ export type ProductUpdateWithoutTagsInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -963,6 +997,7 @@ export type ProductUncheckedUpdateWithoutTagsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -976,6 +1011,7 @@ export type ProductCreateWithoutCollectionItemInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryCreateNestedOneWithoutProductsInput
   media?: Prisma.ProductMediaCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementCreateNestedManyWithoutProductInput
@@ -992,6 +1028,7 @@ export type ProductUncheckedCreateWithoutCollectionItemInput = {
   active?: boolean
   createdAt?: Date | string
   categoryId?: number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedCreateNestedManyWithoutProductInput
   stock?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -1021,6 +1058,7 @@ export type ProductUpdateWithoutCollectionItemInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   category?: Prisma.CategoryUpdateOneWithoutProductsNestedInput
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
@@ -1037,6 +1075,7 @@ export type ProductUncheckedUpdateWithoutCollectionItemInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1051,6 +1090,7 @@ export type ProductCreateManyCategoryInput = {
   priceCents: number
   active?: boolean
   createdAt?: Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ProductUpdateWithoutCategoryInput = {
@@ -1060,6 +1100,7 @@ export type ProductUpdateWithoutCategoryInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
@@ -1075,6 +1116,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   media?: Prisma.ProductMediaUncheckedUpdateManyWithoutProductNestedInput
   stock?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1090,6 +1132,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   priceCents?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attributes?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -1168,6 +1211,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   active?: boolean
   createdAt?: boolean
   categoryId?: boolean
+  attributes?: boolean
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   media?: boolean | Prisma.Product$mediaArgs<ExtArgs>
   stock?: boolean | Prisma.Product$stockArgs<ExtArgs>
@@ -1186,6 +1230,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   active?: boolean
   createdAt?: boolean
   categoryId?: boolean
+  attributes?: boolean
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1198,6 +1243,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   active?: boolean
   createdAt?: boolean
   categoryId?: boolean
+  attributes?: boolean
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1210,9 +1256,10 @@ export type ProductSelectScalar = {
   active?: boolean
   createdAt?: boolean
   categoryId?: boolean
+  attributes?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "priceCents" | "active" | "createdAt" | "categoryId", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "priceCents" | "active" | "createdAt" | "categoryId" | "attributes", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
   media?: boolean | Prisma.Product$mediaArgs<ExtArgs>
@@ -1248,6 +1295,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     active: boolean
     createdAt: Date
     categoryId: number | null
+    attributes: runtime.JsonValue | null
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -1685,6 +1733,7 @@ export interface ProductFieldRefs {
   readonly active: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly categoryId: Prisma.FieldRef<"Product", 'Int'>
+  readonly attributes: Prisma.FieldRef<"Product", 'Json'>
 }
     
 

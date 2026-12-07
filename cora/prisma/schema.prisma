@@ -40,6 +40,7 @@ model Product {
   orderItems  OrderItem[]
   tags        ProductTag[]
   collectionItem CollectionItem[]
+  attributes  Json?
 }
 
 model ProductMedia {

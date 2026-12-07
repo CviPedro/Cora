@@ -45,3 +45,26 @@ export function subscribeMenuOpen(callback: () => void) {
   window.addEventListener(MENU_EVENT, callback);
   return () => window.removeEventListener(MENU_EVENT, callback);
 }
+
+const NEW_PRODUCT_EVENT = "cora-new-product";
+
+export function openNewProduct() {
+  window.dispatchEvent(new Event(NEW_PRODUCT_EVENT));
+}
+
+export function subscribeNewProduct(callback: () => void) {
+  window.addEventListener(NEW_PRODUCT_EVENT, callback);
+  return () => window.removeEventListener(NEW_PRODUCT_EVENT, callback);
+}
+
+const EDIT_PRODUCT_EVENT = "cora-edit-product";
+
+export function openEditProduct(productId: number) {
+  window.dispatchEvent(new CustomEvent<number>(EDIT_PRODUCT_EVENT, { detail: productId }));
+}
+
+export function subscribeEditProduct(callback: (productId: number) => void) {
+  const handler = (e: Event) => callback((e as CustomEvent<number>).detail);
+  window.addEventListener(EDIT_PRODUCT_EVENT, handler);
+  return () => window.removeEventListener(EDIT_PRODUCT_EVENT, handler);
+}

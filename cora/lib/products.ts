@@ -7,28 +7,42 @@ export type CardProduct = {
   description: string;
   priceCents: number;
   imageUrl: string | null;
+  stock: number; // soma de todos os movimentos de estoque
 };
 
 export const withImage = {
   media: { where: { type: "IMAGE" }, orderBy: { position: "asc" }, take: 1 },
 } as const;
 
-export function toCard(p: {
+type CardSource = {
   id: number;
   slug: string;
   name: string;
   description: string;
   priceCents: number;
   media: { url: string }[];
-}): CardProduct {
-  return {
+};
+
+// monta os cards já com o estoque (uma única consulta para a lista inteira)
+export async function toCards(rows: CardSource[]): Promise<CardProduct[]> {
+  if (rows.length === 0) return [];
+
+  const sums = await prisma.stockMovement.groupBy({
+    by: ["productId"],
+    where: { productId: { in: rows.map((r) => r.id) } },
+    _sum: { quantity: true },
+  });
+  const stockById = new Map(sums.map((s) => [s.productId, s._sum.quantity ?? 0]));
+
+  return rows.map((p) => ({
     id: p.id,
     slug: p.slug,
     name: p.name,
     description: p.description,
     priceCents: p.priceCents,
     imageUrl: p.media[0]?.url ?? null,
-  };
+    stock: stockById.get(p.id) ?? 0,
+  }));
 }
 
 export async function getBestSellers(limit = 16): Promise<CardProduct[]> {
@@ -64,15 +78,16 @@ export async function getBestSellers(limit = 16): Promise<CardProduct[]> {
     ranked.push(...extra);
   }
 
-  return ranked.map(toCard);
+  return toCards(ranked);
 }
+
 export async function getProductsByIds(ids: number[]): Promise<CardProduct[]> {
   if (ids.length === 0) return [];
   const found = await prisma.product.findMany({
     where: { active: true, id: { in: ids } },
     include: withImage,
   });
-  return found.map(toCard);
+  return toCards(found);
 }
 
 export async function getRecommended(productIds: number[], limit = 8): Promise<CardProduct[]> {
@@ -98,7 +113,9 @@ export async function getRecommended(productIds: number[], limit = 8): Promise<C
         .map((p) => ({ p, score: p.tags.filter((t) => wanted.has(t.tagId)).length }))
         .sort((a, b) => b.score - a.score);
 
-      if (scored.length > 0) return scored.slice(0, limit).map(({ p }) => toCard(p));
+      if (scored.length > 0) {
+        return toCards(scored.slice(0, limit).map(({ p }) => p));
+      }
     }
   }
   return getBestSellers(limit);

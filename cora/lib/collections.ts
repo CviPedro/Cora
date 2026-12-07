@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { toCard, withImage, type CardProduct } from "@/lib/products";
+import { toCards, withImage, type CardProduct } from "@/lib/products";
 
 export type CollectionSummary = {
   id: number;
@@ -63,5 +63,5 @@ export async function getCollectionProducts(
     take: limit,
     include: { product: { include: withImage } },
   });
-  return items.map((i) => toCard(i.product));
+  return toCards(items.map((i) => i.product));
 }

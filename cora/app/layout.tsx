@@ -6,8 +6,9 @@ import CartDrawer from "@/components/CardDrawer";
 import AuthModal from "@/components/AuthModel";
 import FavoritesProvider from "@/components/FavoritesProvider";
 import SaveToModal from "@/components/SaveToModal";
-import { Variable, Weight } from "lucide-react";
 import MenuDrawer from "@/components/MenuDrawer";
+import ProductModal from "@/components/ProductModal";
+import AdminProvider from "@/components/AdminProvider";
 
 
 const satoshi = localFont({
@@ -26,15 +27,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={satoshi.variable}>
       <body className="min-h-full flex flex-col font-sans">
-      <FavoritesProvider>
-        <Header />
-        <div>{children}</div>
-        <CartDrawer />
-        <MenuDrawer />
-        <AuthModal />
-        <SaveToModal />
-      </FavoritesProvider>
-    </body>
+        <FavoritesProvider>
+          <AdminProvider>
+            <Header />
+            <div>{children}</div>
+            <CartDrawer />
+            <MenuDrawer />
+            <AuthModal />
+            <SaveToModal />
+            <ProductModal />
+          </AdminProvider>
+        </FavoritesProvider>
+      </body>
     </html>
   );
 }
